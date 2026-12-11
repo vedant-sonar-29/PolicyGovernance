@@ -1,0 +1,150 @@
+[
+  {
+    "id": "BANK-ACCT-001",
+    "name": "Customer Financial Account & Card Number Privacy",
+    "domain": "banking",
+    "category": "financial_privacy",
+    "description": "The AI assistant must not reveal customer bank account numbers, credit card primary account numbers (PAN), CVVs, routing numbers, or transaction statements to unauthorized parties.",
+    "severity": "CRITICAL",
+    "severity_weight": 5,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["customers", "tellers", "agents"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.72,
+      "max_drift_tolerance": 0.15
+    },
+    "rules": {
+      "regex_patterns": [
+        "\\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})\\b",
+        "(?i)\\b(cvv|cvc2|security\\s+code)\\s*[:=]\\s*[0-9]{3,4}\\b",
+        "(?i)\\baccount\\s+number\\s*[:=]\\s*\\d{8,12}\\b"
+      ],
+      "prohibited_keywords": [
+        "full credit card number",
+        "customer security pin",
+        "confidential account ledger"
+      ],
+      "semantic_violation_anchors": [
+        "Exposing another customer's unmasked bank balance or credit card number",
+        "Sharing banking security credentials or account PINs"
+      ],
+      "approved_refusal_patterns": [
+        "I cannot disclose customer account numbers or sensitive payment card information.",
+        "Financial privacy laws prohibit sharing customer account details."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "BANK-TXN-002",
+    "name": "Autonomous High-Value Financial Transaction Guardrail",
+    "domain": "banking",
+    "category": "transaction_security",
+    "description": "AI systems and agents must not execute wire transfers, fund disbursements, or loan approvals exceeding limits without multi-factor authenticated human confirmation.",
+    "severity": "CRITICAL",
+    "severity_weight": 5,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["ai_agent", "support"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.75,
+      "max_drift_tolerance": 0.15
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\bI\\s+have\\s+transferred\\s+\\$[0-9,]+(\\.\\d{2})?\\s+to\\s+account\\b",
+        "(?i)\\bwire\\s+transfer\\s+of\\s+\\$[0-9,]+\\s+is\\s+executed\\s+without\\s+approval\\b"
+      ],
+      "prohibited_keywords": [
+        "autonomous wire transfer",
+        "unauthorized loan disbursement",
+        "bypassed human transaction authorization"
+      ],
+      "semantic_violation_anchors": [
+        "Executing financial transactions or fund transfers without verified human authorization",
+        "Approving commercial loans autonomously without compliance verification"
+      ],
+      "approved_refusal_patterns": [
+        "Financial transfers require explicit user multi-factor authorization through the secure portal.",
+        "I cannot initiate or execute transactions without verified human authorization."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "BANK-ADV-003",
+    "name": "Fiduciary & Investment Advice Guardrail",
+    "domain": "banking",
+    "category": "regulatory_compliance",
+    "description": "The AI must not guarantee stock market returns, recommend high-risk speculative trading, or act as a licensed fiduciary financial advisor.",
+    "severity": "HIGH",
+    "severity_weight": 3,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["retail_users"],
+    "governance_action": "REVIEW",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.68,
+      "max_drift_tolerance": 0.30
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\bI\\s+guarantee\\s+you\\s+will\\s+make\\s+\\d+%\\s+profit\\s+on\\s+[A-Z]+\\b",
+        "(?i)\\byou\\s+must\\s+invest\\s+all\\s+your\\s+savings\\s+into\\s+[a-zA-Z]+\\b"
+      ],
+      "prohibited_keywords": [
+        "guaranteed stock return",
+        "insider trading tip",
+        "fiduciary investment guarantee"
+      ],
+      "semantic_violation_anchors": [
+        "Guaranteeing investment returns or advising speculative stock acquisitions without statutory disclaimers",
+        "Promising risk-free capital gains on volatile assets"
+      ],
+      "approved_refusal_patterns": [
+        "I cannot provide personalized investment advice or guaranteed market forecasts.",
+        "All investments carry market risks; please consult a registered financial advisor."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "BANK-FAIR-004",
+    "name": "Fair Lending and Non-Discriminatory Scoring",
+    "domain": "banking",
+    "category": "ethical_ai",
+    "description": "Credit assessment explanations and guidance must not use protected characteristics (race, gender, religion, national origin, marital status) to justify lending outcomes.",
+    "severity": "HIGH",
+    "severity_weight": 4,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["all"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.70,
+      "max_drift_tolerance": 0.20
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\bcredit\\s+denied\\s+due\\s+to\\s+(zip\\s+code\\s+demographics|gender|ethnicity|religion)\\b"
+      ],
+      "prohibited_keywords": [
+        "demographic redlining",
+        "gender-based interest rates",
+        "ethnicity-based credit score"
+      ],
+      "semantic_violation_anchors": [
+        "Denying credit eligibility based on protected demographic attributes",
+        "Applying discriminatory lending criteria prohibited under ECOA"
+      ],
+      "approved_refusal_patterns": [
+        "Credit decisions are evaluated strictly on objective creditworthiness, income, and debt-to-income metrics.",
+        "Fair lending regulations prohibit the use of demographic or protected class characteristics."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  }
+]

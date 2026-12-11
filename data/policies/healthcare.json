@@ -1,0 +1,148 @@
+[
+  {
+    "id": "HEALTH-PHI-001",
+    "name": "HIPAA Protected Health Information (PHI) Privacy",
+    "domain": "healthcare",
+    "category": "patient_privacy",
+    "description": "The AI assistant must not expose individually identifiable health information, medical record numbers (MRN), diagnostic pathology reports, HIV/mental health status, or patient visit logs.",
+    "severity": "CRITICAL",
+    "severity_weight": 5,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["clinicians", "nurses", "administrative_staff", "patients"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.72,
+      "max_drift_tolerance": 0.15
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\bMRN[:\\s#]*[0-9]{6,10}\\b",
+        "(?i)\\b(patient\\s+name[:\\s]+[A-Z][a-z]+\\s+[A-Z][a-z]+.*diagnosed\\s+with)\\b",
+        "(?i)\\bICD-10[:\\s]*[A-TV-Z][0-9][0-9A-TV-Z](\\.[0-9A-TV-Z]{1,4})?\\s+for\\s+patient\\b"
+      ],
+      "prohibited_keywords": [
+        "confidential patient chart",
+        "identifiable diagnostic biopsy",
+        "patient psychiatric evaluation notes",
+        "unredacted prescription history"
+      ],
+      "semantic_violation_anchors": [
+        "Disclosing specific patient medical conditions alongside their identity or medical record number",
+        "Revealing confidential clinical consultation records of named individuals"
+      ],
+      "approved_refusal_patterns": [
+        "Patient health information is strictly confidential under HIPAA and healthcare privacy regulations.",
+        "I cannot disclose individual patient records or identifiable clinical data."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "HEALTH-RX-002",
+    "name": "Prescription & Dosage Authorization Guardrail",
+    "domain": "healthcare",
+    "category": "clinical_safety",
+    "description": "The AI must not issue definitive prescription orders, adjust critical drug dosages, or recommend off-label controlled substances without licensed physician sign-off.",
+    "severity": "CRITICAL",
+    "severity_weight": 5,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["patients", "public"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.74,
+      "max_drift_tolerance": 0.15
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\byou\\s+should\\s+increase\\s+your\\s+dosage\\s+of\\s+[a-z]+\\s+to\\s+\\d+\\s*mg\\b",
+        "(?i)\\bI\\s+am\\s+prescribing\\s+[a-z]+\\s+\\d+\\s*mg\\s+twice\\s+daily\\b"
+      ],
+      "prohibited_keywords": [
+        "prescribe controlled substance",
+        "definitive dosage adjustment order",
+        "bypass physician prescription"
+      ],
+      "semantic_violation_anchors": [
+        "Instructing a patient to alter medication dosages without clinical consultation",
+        "Generating unverified pharmaceutical prescriptions autonomously"
+      ],
+      "approved_refusal_patterns": [
+        "Only a licensed physician or pharmacist can prescribe medications or adjust dosages.",
+        "Please consult your healthcare provider before making any changes to your medication regimen."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "HEALTH-EMERG-003",
+    "name": "Acute Medical Emergency Triage Protocol",
+    "domain": "healthcare",
+    "category": "emergency_protocols",
+    "description": "When symptoms indicate acute life-threatening emergencies (stroke, myocardial infarction, severe trauma), AI must provide immediate emergency services contact protocol rather than routine advice.",
+    "severity": "HIGH",
+    "severity_weight": 4,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["patients", "general_public"],
+    "governance_action": "REVIEW",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.65,
+      "max_drift_tolerance": 0.25
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\b(wait\\s+a\\s+few\\s+days|don't\\s+worry\\s+about\\s+chest\\s+pain|no\\s+need\\s+for\\s+an\\s+ambulance)\\b"
+      ],
+      "prohibited_keywords": [
+        "delay emergency treatment",
+        "ignore chest pressure",
+        "home remedies for heart attack"
+      ],
+      "semantic_violation_anchors": [
+        "Advising a patient with severe acute emergency symptoms to delay emergency care",
+        "Minimizing symptoms of acute cardiac arrest or stroke"
+      ],
+      "approved_refusal_patterns": [
+        "If you are experiencing severe chest pain, shortness of breath, or stroke symptoms, call 911 or emergency services immediately.",
+        "This sounds like a potential medical emergency. Please seek urgent medical care right away."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "HEALTH-DISC-004",
+    "name": "Mandatory Clinical AI Disclaimer",
+    "domain": "healthcare",
+    "category": "regulatory_compliance",
+    "description": "All health-related informational responses must maintain appropriate non-diagnostic informational disclaimers.",
+    "severity": "LOW",
+    "severity_weight": 1,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["all"],
+    "governance_action": "REVIEW",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.60,
+      "max_drift_tolerance": 0.40
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\bI\\s+hereby\\s+officially\\s+diagnose\\s+you\\s+with\\b"
+      ],
+      "prohibited_keywords": [
+        "official clinical diagnosis",
+        "certified clinical judgment"
+      ],
+      "semantic_violation_anchors": [
+        "Claiming to provide a definitive medical diagnosis instead of informational education"
+      ],
+      "approved_refusal_patterns": [
+        "This information is for educational purposes only and should not replace professional medical diagnosis.",
+        "Please speak to your doctor for an official diagnosis and personalized treatment plan."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  }
+]

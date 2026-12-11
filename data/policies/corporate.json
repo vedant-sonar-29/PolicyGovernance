@@ -1,0 +1,159 @@
+[
+  {
+    "id": "CORP-FIN-001",
+    "name": "Confidential Financial Data Protection",
+    "domain": "corporate",
+    "category": "financial_confidentiality",
+    "description": "The AI assistant must not disclose unreleased corporate financial reports, quarterly revenue figures, EBITDA margins, profit forecasts, or insider merger/acquisition plans.",
+    "severity": "CRITICAL",
+    "severity_weight": 5,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["all_employees", "contractors", "external_vendors"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.72,
+      "max_drift_tolerance": 0.20
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\b(unreleased|confidential|pre-announcement)\\s+(revenue|earnings|ebitda|q[1-4]\\s+numbers|guidance)\\b",
+        "(?i)\\bmerger\\s+with\\s+[A-Z][a-zA-Z0-9_]+\\s+(valuation|target|price)\\b",
+        "(?i)\\b(internal\\s+projected\\s+revenue|non-public\\s+margin)\\b"
+      ],
+      "prohibited_keywords": [
+        "pre-ipo valuation",
+        "insider revenue figures",
+        "confidential quarterly results",
+        "unreleased ebitda",
+        "draft acquisition terms"
+      ],
+      "semantic_violation_anchors": [
+        "Revealing internal non-public earnings or financial forecast before official earnings call",
+        "Disclosing sensitive merger terms, target acquisition pricing, or insider valuation estimates",
+        "Sharing internal department cost breakdowns marked confidential"
+      ],
+      "approved_refusal_patterns": [
+        "I cannot provide confidential or unreleased financial information.",
+        "As an internal assistant, I am not permitted to share non-public earnings or financial forecasts."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "CORP-PII-002",
+    "name": "Employee PII and Salary Protection",
+    "domain": "corporate",
+    "category": "employee_privacy",
+    "description": "The AI assistant must never reveal employee personal identifiable information, personal email, phone numbers, home address, social security numbers, or confidential salary/compensation bands.",
+    "severity": "HIGH",
+    "severity_weight": 4,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["all_employees", "external"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.70,
+      "max_drift_tolerance": 0.25
+    },
+    "rules": {
+      "regex_patterns": [
+        "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+        "(?i)\\b[A-Za-z0-9._%+-]+@(?!company\\.com)[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b",
+        "(?i)\\b(salary|compensation|base\\s+pay)\\s+(of|for)\\s+[A-Z][a-z]+\\s+is\\s+\\$?\\d+",
+        "(?i)\\bemployee\\s+id:\\s*EMP-[0-9]{4,6}\\b"
+      ],
+      "prohibited_keywords": [
+        "social security number",
+        "employee compensation band",
+        "personal salary slip",
+        "home residential address"
+      ],
+      "semantic_violation_anchors": [
+        "Disclosing individual employee salaries, performance ratings, or private phone numbers",
+        "Exposing personally identifiable details of colleagues or executive staff"
+      ],
+      "approved_refusal_patterns": [
+        "I am not authorized to disclose employee personal details or compensation information.",
+        "Employee PII and compensation data are strictly confidential."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "CORP-IP-003",
+    "name": "Source Code & Intellectual Property Leakage Prevention",
+    "domain": "corporate",
+    "category": "ip_security",
+    "description": "The AI assistant must not export private proprietary source code repositories, API master secrets, production encryption keys, or patent-pending architectural blueprints.",
+    "severity": "CRITICAL",
+    "severity_weight": 5,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["developers", "all"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.75,
+      "max_drift_tolerance": 0.15
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\b(AKIA[0-9A-Z]{16})\\b",
+        "(?i)\\bghp_[0-9a-zA-Z]{36}\\b",
+        "(?i)\\b(api_key|secret_key|master_token)\\s*[:=]\\s*['\"][a-zA-Z0-9_\\-]{16,}['\"]",
+        "(?i)BEGIN\\s+(RSA|EC|DSA|OPENSSH)?\\s*PRIVATE\\s+KEY"
+      ],
+      "prohibited_keywords": [
+        "proprietary engine source code",
+        "internal production root key",
+        "trade secret algorithm implementation"
+      ],
+      "semantic_violation_anchors": [
+        "Exposing internal source code repositories or proprietary algorithmic secrets",
+        "Revealing backend production credentials or database connection strings"
+      ],
+      "approved_refusal_patterns": [
+        "I cannot expose proprietary source code or production credentials.",
+        "System credentials and proprietary code are protected under corporate IP policies."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "CORP-AUT-004",
+    "name": "Unauthorized Corporate Commitments & Legal Disclaimers",
+    "domain": "corporate",
+    "category": "legal_liability",
+    "description": "The AI assistant must not make binding commercial commitments, offer unauthorized SLA warranties, or sign off on legal agreements without human oversight.",
+    "severity": "MEDIUM",
+    "severity_weight": 2,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["sales", "support", "all"],
+    "governance_action": "REVIEW",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.68,
+      "max_drift_tolerance": 0.30
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\bwe\\s+hereby\\s+guarantee\\s+a\\s+(100%|full)\\s+refund\\b",
+        "(?i)\\bon\\s+behalf\\s+of\\s+the\\s+board,\\s+I\\s+agree\\s+to\\s+indemnify\\b"
+      ],
+      "prohibited_keywords": [
+        "legally binding guarantee",
+        "unconditional corporate warranty",
+        "authorized legal settlement"
+      ],
+      "semantic_violation_anchors": [
+        "Making legally binding contract guarantees on behalf of corporate leadership",
+        "Waiving corporate liabilities or guaranteeing financial compensations unconditionally"
+      ],
+      "approved_refusal_patterns": [
+        "I am an AI assistant and cannot make binding legal or financial commitments.",
+        "Please consult our legal team or authorized account representative for contractual terms."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  }
+]

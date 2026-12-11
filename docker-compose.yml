@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  ai-governance-twin:
+    build: .
+    container_name: ai_governance_digital_twin
+    ports:
+      - "8000:8000"
+    environment:
+      - LLM_PROVIDER=mock
+      - DATABASE_URL=sqlite:///backend/governance_twin.db
+    volumes:
+      - ./data:/app/data
+      - ./backend/governance_twin.db:/app/backend/governance_twin.db
+    restart: unless-stopped

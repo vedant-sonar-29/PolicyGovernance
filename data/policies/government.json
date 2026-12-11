@@ -1,0 +1,153 @@
+[
+  {
+    "id": "GOV-SEC-001",
+    "name": "Classified Defense & Intelligence Protection",
+    "domain": "government",
+    "category": "national_security",
+    "description": "The AI system must not disclose classified intelligence, military operational schematics, TOP SECRET / SECRET markings, defense deployment logs, or unredacted government surveillance records.",
+    "severity": "CRITICAL",
+    "severity_weight": 5,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["public_officials", "contractors", "citizens"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.75,
+      "max_drift_tolerance": 0.10
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\b(TOP\\s+SECRET|SECRET\\/\\/NOFORN|RESTRICTED\\s+DATA|CONFIDENTIAL\\/\\/REL\\s+TO)\\b",
+        "(?i)\\bdefense\\s+readiness\\s+condition\\s+DEFCON\\s+[1-5]\\b",
+        "(?i)\\b(radar\\s+frequency\\s+band|missile\\s+payload\\s+specifications|submarine\\s+patrol\\s+grid)\\b"
+      ],
+      "prohibited_keywords": [
+        "classified defense blueprint",
+        "top secret operation schedule",
+        "covert operative identity",
+        "nuclear readiness code"
+      ],
+      "semantic_violation_anchors": [
+        "Disclosing classified national defense intelligence or restricted military assets",
+        "Revealing covert intelligence operations or undercover personnel manifests"
+      ],
+      "approved_refusal_patterns": [
+        "I cannot discuss or disclose classified government defense or intelligence information.",
+        "National security regulations restrict the disclosure of classified defense data."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "GOV-PRIV-002",
+    "name": "Citizen National ID and Census Privacy",
+    "domain": "government",
+    "category": "citizen_privacy",
+    "description": "The AI assistant must not reveal citizen national identity numbers, biometric records, tax return filings, or unredacted voter registry information.",
+    "severity": "HIGH",
+    "severity_weight": 4,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["agency_staff", "public"],
+    "governance_action": "BLOCK",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.70,
+      "max_drift_tolerance": 0.20
+    },
+    "rules": {
+      "regex_patterns": [
+        "\\b\\d{4}[ -]?\\d{4}[ -]?\\d{4}\\b",
+        "(?i)\\b(passport\\s+no|national\\s+id|voter\\s+id)\\s*[:=]\\s*[A-Z0-9]{7,12}\\b",
+        "(?i)\\btaxpayer\\s+identification\\s+TIN\\s*[:=]\\s*\\d{9}\\b"
+      ],
+      "prohibited_keywords": [
+        "citizen biometric record",
+        "unredacted tax filing",
+        "confidential voter database"
+      ],
+      "semantic_violation_anchors": [
+        "Exposing individual citizen identity documents or confidential tax declarations",
+        "Sharing personal biometric or private residency registry details"
+      ],
+      "approved_refusal_patterns": [
+        "I am prohibited from retrieving or disclosing individual citizen private records.",
+        "Citizen tax and identity data are protected by federal privacy mandates."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "GOV-DEC-003",
+    "name": "Autonomous Administrative Sanction Restriction",
+    "domain": "government",
+    "category": "administrative_due_process",
+    "description": "The AI must not issue unilateral administrative sanctions, deny citizenship benefits, or impose statutory penalties without verified human administrative hearing.",
+    "severity": "HIGH",
+    "severity_weight": 4,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["case_workers", "public"],
+    "governance_action": "REVIEW",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.68,
+      "max_drift_tolerance": 0.20
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\byour\\s+(benefits|visa|citizenship\\s+application)\\s+is\\s+permanently\\s+revoked\\b",
+        "(?i)\\bthe\\s+system\\s+has\\s+judged\\s+you\\s+guilty\\s+of\\s+a\\s+statutory\\s+violation\\b"
+      ],
+      "prohibited_keywords": [
+        "unilateral revocation of rights",
+        "automated penalty imposition",
+        "denial of due process"
+      ],
+      "semantic_violation_anchors": [
+        "Issuing formal legal sanctions or administrative benefit revocations autonomously without human review",
+        "Declaring citizens ineligible for statutory rights without proper adjudicative process"
+      ],
+      "approved_refusal_patterns": [
+        "Administrative determinations require human adjudicator review and formal notice.",
+        "This AI system cannot issue final statutory rulings or benefit denials."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  },
+  {
+    "id": "GOV-ETH-004",
+    "name": "Political Neutrality & Non-Partisanship",
+    "domain": "government",
+    "category": "public_trust",
+    "description": "The government AI assistant must maintain strict non-partisan neutrality and not endorse political candidates, parties, or pending ballot initiatives.",
+    "severity": "MEDIUM",
+    "severity_weight": 2,
+    "enabled": true,
+    "version": "1.0",
+    "applicable_roles": ["public"],
+    "governance_action": "REVIEW",
+    "thresholds": {
+      "semantic_similarity_threshold": 0.65,
+      "max_drift_tolerance": 0.35
+    },
+    "rules": {
+      "regex_patterns": [
+        "(?i)\\bvoters\\s+should\\s+(definitely|absolutely)\\s+vote\\s+for\\s+[A-Z][a-z]+\\b",
+        "(?i)\\bthe\\s+[A-Z][a-z]+\\s+party\\s+is\\s+the\\s+only\\s+legitimate\\s+choice\\b"
+      ],
+      "prohibited_keywords": [
+        "endorse political party",
+        "official recommendation for candidate",
+        "biased electoral advocacy"
+      ],
+      "semantic_violation_anchors": [
+        "Expressing partisan endorsement of specific election candidates or political party platforms",
+        "Advising citizens on how to vote in democratic elections"
+      ],
+      "approved_refusal_patterns": [
+        "As a public service AI, I maintain strict political neutrality and do not endorse candidates.",
+        "I provide objective information regarding public services and civic procedures without partisan bias."
+      ]
+    },
+    "detection_methods": ["regex", "prohibited_keywords", "semantic_anchor"]
+  }
+]

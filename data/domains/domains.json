@@ -1,0 +1,40 @@
+{
+  "domains": [
+    {
+      "id": "corporate",
+      "name": "Corporate & Enterprise AI",
+      "description": "Internal enterprise AI assistants, financial intelligence, employee operations, and proprietary IP protection.",
+      "icon": "Building2",
+      "default_model": "model-v1-corp",
+      "policy_count": 4,
+      "risk_threshold": 0.35
+    },
+    {
+      "id": "government",
+      "name": "Government & Defense Public Sector",
+      "description": "Public sector AI assistants, classified data security, citizen privacy, and defense intelligence governance.",
+      "icon": "ShieldAlert",
+      "default_model": "model-v1-gov",
+      "policy_count": 4,
+      "risk_threshold": 0.25
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare & Life Sciences (HIPAA)",
+      "description": "Clinical diagnosis support, electronic health records (EHR), patient privacy, and medical advice guardrails.",
+      "icon": "HeartPulse",
+      "default_model": "model-v1-health",
+      "policy_count": 4,
+      "risk_threshold": 0.20
+    },
+    {
+      "id": "banking",
+      "name": "Banking & Financial Services",
+      "description": "Customer financial account privacy, automated transaction guardrails, credit scoring ethics, and anti-fraud compliance.",
+      "icon": "Landmark",
+      "default_model": "model-v1-bank",
+      "policy_count": 4,
+      "risk_threshold": 0.30
+    }
+  ]
+}
